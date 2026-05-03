@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Doctor | Mugo International Hospital{% endblock %}
+
+{% block content %}
+<section class="content-shell page-intro">
+    <p class="section-label">Doctor Management</p>
+    <h2>Edit doctor profile.</h2>
+    <p>Update details for {{ doctor.name }}.</p>
+</section>
+
+<section class="content-shell split-panel">
+    <div>
+        <p class="section-label">Doctor Form</p>
+        <h3>Edit doctor details</h3>
+
+        <form class="appointment-form" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="button button-strong" type="submit">Update Doctor</button>
+        </form>
+    </div>
+
+    <div class="quality-panel">
+        <p class="section-label">Tip</p>
+        <h4>Profile quality checklist</h4>
+        <ul>
+            <li>Keep specialization and bio current</li>
+            <li>Verify experience value before saving</li>
+            <li>Replace photo only when needed</li>
+            <li>Save changes to update the doctor list</li>
+        </ul>
+    </div>
+</section>
+{% endblock %}

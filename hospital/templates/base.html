@@ -1,0 +1,102 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Mugo International Hospital{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="top-alert">
+        <p>24/7 Emergency and Critical Care: +254 700 123 456</p>
+        <a href="{% url 'book_appointment' %}">Book Same-Day Appointment</a>
+    </div>
+
+    <header class="site-header">
+        <div class="header-shell">
+            <div class="brand">
+                <span class="brand-badge">MIH</span>
+                <div>
+                    <h1>Mugo International Hospital</h1>
+                    <p>Advanced care, human-centered outcomes.</p>
+                </div>
+            </div>
+
+            <nav aria-label="Main Navigation">
+                <ul class="site-nav">
+                    <li><a class="{% if request.path == '/' %}active{% endif %}" href="{% url 'home' %}">Home</a></li>
+                    <li><a class="{% if request.path == '/about/' %}active{% endif %}" href="{% url 'about' %}">About</a></li>
+                    <li><a class="{% if request.path == '/services/' %}active{% endif %}" href="{% url 'services' %}">Services</a></li>
+                    <li><a class="{% if request.path == '/doctors/' %}active{% endif %}" href="{% url 'doctor_list' %}">Doctors</a></li>
+                    <li><a class="{% if request.path == '/book-appointment/' %}active{% endif %}" href="{% url 'book_appointment' %}">Book Appointment</a></li>
+                    <li><a class="{% if request.path == '/contact/' %}active{% endif %}" href="{% url 'contact' %}">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a class="button button-light" href="{% url 'services' %}#specialties">Find a Specialist</a>
+                <a class="button button-strong" href="{% url 'book_appointment' %}">Book Appointment</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-shell">
+            <section>
+                <h2>Mugo International Hospital</h2>
+                <p>
+                    Tertiary-level private hospital in Nairobi delivering preventive, acute,
+                    surgical, and long-term specialized care.
+                </p>
+            </section>
+
+            <section>
+                <h2>Quick Links</h2>
+                <ul>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'about' %}">About</a></li>
+                    <li><a href="{% url 'services' %}">Services</a></li>
+                    <li><a href="{% url 'doctor_list' %}">Doctors</a></li>
+                    <li><a href="{% url 'book_appointment' %}">Book Appointment</a></li>
+                    <li><a href="{% url 'contact' %}">Contact</a></li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Clinical Programs</h2>
+                <ul>
+                    <li>Cardiac and Vascular Institute</li>
+                    <li>Maternal and Neonatal Center</li>
+                    <li>Cancer Screening and Oncology</li>
+                    <li>Orthopedic and Sports Medicine</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Contact</h2>
+                <ul>
+                    <li>Karen, Nairobi, Kenya</li>
+                    <li>General Line: +254 712 345 678</li>
+                    <li>Emergency: +254 700 123 456</li>
+                    <li>Email: care@mugohospital.com</li>
+                </ul>
+            </section>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; {% now "Y" %} Mugo International Hospital. All rights reserved.</p>
+            <p>Visiting Hours: 8:00 AM - 8:00 PM | ICU by clinical approval only</p>
+        </div>
+    </footer>
+
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

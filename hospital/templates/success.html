@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Appointment Submitted | Mugo International Hospital{% endblock %}
+
+{% block content %}
+<section class="content-shell page-intro">
+    <p class="section-label">Appointment Booking</p>
+    <h2>Appointment booked successfully.</h2>
+    <p>Your request has been received. Our team will confirm your booking shortly.</p>
+    <a class="button button-strong" href="{% url 'book_appointment' %}">Book Another Appointment</a>
+</section>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Doctors | Mugo International Hospital{% endblock %}
+
+{% block content %}
+<section class="doctors-section content-shell">
+    <h2 class="section-title">Our Specialist Doctors</h2>
+
+    <div class="doctors-container">
+        {% for doctor in doctors %}
+            <div class="doctor-card">
+                <div class="doctor-img">
+                    {% if doctor.photo %}
+                        <img src="{{ doctor.photo.url }}" alt="{{ doctor.display_name }}">
+                    {% else %}
+                        <img src="{% static 'images/default-doctor.png' %}" alt="Doctor">
+                    {% endif %}
+                </div>
+
+                <h3>{{ doctor.display_name }}</h3>
+                <p class="specialization">{{ doctor.specialization }}</p>
+                <p class="experience">{{ doctor.experience }} Years Experience</p>
+                <a href="{% url 'book_appointment' %}" class="book-btn">Book Appointment</a>
+            </div>
+        {% empty %}
+            <div class="empty-state">
+                <h3>No doctors listed yet</h3>
+                <p>Add doctors from the admin panel and they will appear here automatically.</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

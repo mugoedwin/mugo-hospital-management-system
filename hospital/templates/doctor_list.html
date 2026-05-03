@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Doctor List | Mugo International Hospital{% endblock %}
+
+{% block content %}
+<section class="content-shell page-intro doctor-directory-header">
+    <p class="section-label">Clinical Team</p>
+    <h2>Our Doctors</h2>
+    <p>Meet our specialists and book your appointment with the right care team.</p>
+    <a class="button button-strong doctor-cta" href="{% url 'add_doctor' %}">Add Doctor</a>
+</section>
+
+<section class="content-shell">
+    {% if doctors %}
+        <div class="doctor-grid">
+            {% for doctor in doctors %}
+                <article class="doctor-card">
+                    {% if doctor.photo %}
+                        <img class="doctor-photo" src="{{ doctor.photo.url }}" alt="{{ doctor.display_name }}">
+                    {% else %}
+                        <div class="doctor-avatar">{{ doctor.display_name|slice:":2"|upper }}</div>
+                    {% endif %}
+
+                    <h3>{{ doctor.display_name }}</h3>
+                    <p class="doctor-role">{{ doctor.specialization }}</p>
+                    <p class="doctor-cert">{{ doctor.experience }} Years Experience</p>
+
+                    <div class="doctor-actions">
+                        <a class="button button-light-dark" href="{% url 'book_appointment' %}">Book Appointment</a>
+                        <a class="button button-light-dark" href="{% url 'edit_doctor' doctor.id %}">Edit</a>
+                        <a class="button button-light-dark" href="{% url 'delete_doctor' doctor.id %}">Delete</a>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h3>No doctors listed yet</h3>
+            <p>Use Add Doctor to create doctor profiles with photos.</p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

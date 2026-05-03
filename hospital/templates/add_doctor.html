@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Add Doctor | Mugo International Hospital{% endblock %}
+
+{% block content %}
+<section class="content-shell page-intro">
+    <p class="section-label">Doctor Management</p>
+    <h2>Add a doctor profile.</h2>
+    <p>Create a new doctor entry that will appear on the doctors page.</p>
+</section>
+
+<section class="content-shell split-panel">
+    <div>
+        <p class="section-label">Doctor Form</p>
+        <h3>Enter doctor details</h3>
+
+        <form class="appointment-form" action="{% url 'add_doctor' %}" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="button button-strong" type="submit">Save Doctor</button>
+        </form>
+    </div>
+
+    <div class="quality-panel">
+        <p class="section-label">Tip</p>
+        <h4>Profile quality checklist</h4>
+        <ul>
+            <li>Use full names and clear specialization titles</li>
+            <li>Add years of experience accurately</li>
+            <li>Upload a high-quality profile photo</li>
+            <li>Keep the bio concise and professional</li>
+        </ul>
+    </div>
+</section>
+{% endblock %}

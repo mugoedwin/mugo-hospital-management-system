@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Book Appointment | Mugo International Hospital{% endblock %}
+
+{% block content %}
+<section class="content-shell page-intro">
+    <h2>Book Appointment</h2>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <form class="appointment-form" method="POST">
+        {% csrf_token %}
+        {{ form.status }}
+
+        {% if form.non_field_errors %}
+            <p class="field-error">{{ form.non_field_errors|striptags }}</p>
+        {% endif %}
+
+        {{ form.patient_name }}
+        {% if form.patient_name.errors %}
+            <p class="field-error">{{ form.patient_name.errors|striptags }}</p>
+        {% endif %}
+
+        {{ form.phone }}
+        {% if form.phone.errors %}
+            <p class="field-error">{{ form.phone.errors|striptags }}</p>
+        {% endif %}
+
+        <label>Select Doctor</label>
+        {{ form.doctor }}
+        {% if form.doctor.errors %}
+            <p class="field-error">{{ form.doctor.errors|striptags }}</p>
+        {% endif %}
+
+        <label>Select Date</label>
+        {{ form.date }}
+        {% if form.date.errors %}
+            <p class="field-error">{{ form.date.errors|striptags }}</p>
+        {% endif %}
+
+        <label>Select Time</label>
+        {{ form.time }}
+        {% if form.time.errors %}
+            <p class="field-error">{{ form.time.errors|striptags }}</p>
+        {% endif %}
+
+        <button type="submit">Book Appointment</button>
+    </form>
+</section>
+{% endblock %}

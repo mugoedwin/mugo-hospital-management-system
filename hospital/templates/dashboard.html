@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Mugo International Hospital{% endblock %}
+
+{% block content %}
+<section class="content-shell page-intro">
+    <p class="section-label">Hospital Command Center</p>
+    <h2>Custom Admin Dashboard</h2>
+    <p>Track patient flow, appointment demand, staffing visibility, and revenue at a glance.</p>
+</section>
+
+<section class="content-shell">
+    <p class="section-label">Core Metrics</p>
+    <div class="stats-grid">
+        <article class="stat-card stat-card-strong">
+            <h3>{{ total_patients }}</h3>
+            <p>Total Patients</p>
+        </article>
+        <article class="stat-card">
+            <h3>{{ total_appointments }}</h3>
+            <p>Total Appointments</p>
+        </article>
+        <article class="stat-card">
+            <h3>{{ doctors_on_duty }}</h3>
+            <p>Doctors on Duty (Today)</p>
+        </article>
+        <article class="stat-card">
+            <h3>KES {{ estimated_revenue_display }}</h3>
+            <p>Estimated Revenue (This Month)</p>
+        </article>
+    </div>
+</section>
+
+<section class="content-shell">
+    <p class="section-label">Today Snapshot ({{ today|date:"Y-m-d" }})</p>
+    <div class="stats-grid">
+        <article class="stat-card">
+            <h3>{{ appointments_today }}</h3>
+            <p>Appointments Today</p>
+        </article>
+        <article class="stat-card">
+            <h3>{{ patients_registered }}</h3>
+            <p>Patients Registered</p>
+        </article>
+        <article class="stat-card">
+            <h3>{{ doctors_available }}</h3>
+            <p>Doctors Available</p>
+        </article>
+        <article class="stat-card">
+            <h3>{{ emergency_cases }}</h3>
+            <p>Emergency Cases</p>
+        </article>
+    </div>
+</section>
+
+<section class="content-shell">
+    <p class="section-label">Recent Patients</p>
+    {% if recent_patients %}
+        <div class="table-wrap">
+            <table class="dashboard-table">
+                <thead>
+                    <tr>
+                        <th>Patient Name</th>
+                        <th>Email</th>
+                        <th>Care Unit / Doctor</th>
+                        <th>Appointment Date</th>
+                        <th>Source</th>
+                        <th>Captured</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for patient in recent_patients %}
+                        <tr>
+                            <td>{{ patient.name }}</td>
+                            <td>{{ patient.email }}</td>
+                            <td>{{ patient.care_unit|title }}</td>
+                            <td>{{ patient.appointment_date|date:"Y-m-d" }}</td>
+                            <td>{{ patient.source }}</td>
+                            <td>{{ patient.submitted_at|date:"Y-m-d H:i" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h3>No patient records yet</h3>
+            <p>Once forms are submitted, recent patient activity will appear here.</p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

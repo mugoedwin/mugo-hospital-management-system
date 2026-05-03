@@ -1,0 +1,246 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home | Mugo International Hospital{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <p class="section-label">Mugo International Hospital</p>
+        <h2>Your Health, Our Priority</h2>
+        <p>
+            Advanced clinical care with specialist teams, modern diagnostics, and
+            patient-first support in the heart of Karen, Nairobi.
+        </p>
+        <div class="hero-actions">
+            <a class="button button-strong" href="{% url 'book_appointment' %}">Book Appointment</a>
+            <a class="button button-light" href="{% url 'services' %}">View Services</a>
+        </div>
+    </div>
+    <div class="hero-visual">
+        <img class="hero-banner-image" src="{% static 'images/image2.png' %}" alt="Mugo International Hospital specialist team">
+    </div>
+</section>
+
+<section class="content-shell">
+    <p class="section-label">Hospital Statistics</p>
+    <div class="stats-grid">
+        <article class="stat-card stat-card-strong">
+            <h3>25+</h3>
+            <p>Specialist Doctors</p>
+        </article>
+        <article class="stat-card">
+            <h3>10,000+</h3>
+            <p>Patients Treated</p>
+        </article>
+        <article class="stat-card">
+            <h3>15 Years</h3>
+            <p>Clinical Experience</p>
+        </article>
+        <article class="stat-card">
+            <h3>24/7</h3>
+            <p>Emergency Service</p>
+        </article>
+    </div>
+</section>
+
+<section class="content-shell">
+    <p class="section-label">Our Key Services</p>
+    <div class="card-grid">
+        <article class="feature-card">
+            <p class="service-icon" aria-hidden="true">GC</p>
+            <h3>General Consultation</h3>
+            <p>Expert doctors available 24/7.</p>
+        </article>
+        <article class="feature-card">
+            <p class="service-icon" aria-hidden="true">PD</p>
+            <h3>Pediatric Care</h3>
+            <p>Specialized care for your children's needs.</p>
+        </article>
+        <article class="feature-card">
+            <p class="service-icon" aria-hidden="true">ER</p>
+            <h3>Emergency Care</h3>
+            <p>Rapid and efficient emergency services.</p>
+        </article>
+        <article class="feature-card">
+            <p class="service-icon" aria-hidden="true">DX</p>
+            <h3>Diagnostics and Imaging</h3>
+            <p>Fast lab processing and imaging for timely treatment decisions.</p>
+        </article>
+    </div>
+</section>
+
+<section class="content-shell">
+    <p class="section-label">Our Doctors</p>
+    {% if doctors %}
+        <div class="doctor-grid">
+            {% for doctor in doctors %}
+                <article class="doctor-card">
+                    {% if doctor.photo %}
+                        <img class="doctor-photo" src="{{ doctor.photo.url }}" alt="{{ doctor.display_name }}">
+                    {% else %}
+                        <div class="doctor-avatar" aria-hidden="true">{{ doctor.display_name|slice:":2"|upper }}</div>
+                    {% endif %}
+                    <h3>{{ doctor.display_name }}</h3>
+                    <p class="doctor-role">{{ doctor.specialization }}</p>
+                    <p class="doctor-cert">{{ doctor.experience }} Years Experience</p>
+                    <p>{{ doctor.bio }}</p>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h3>No doctors listed yet</h3>
+            <p>Add doctors and profile photos from your doctor management page.</p>
+        </div>
+    {% endif %}
+</section>
+
+<section class="content-shell">
+    <p class="section-label">Trust and Professionalism</p>
+    <div class="trust-grid">
+        <article class="trust-card">
+            <h3>Doctor Certifications</h3>
+            <ul class="trust-list">
+                <li>All consultants licensed by KMPDC</li>
+                <li>Specialist board certifications across major departments</li>
+                <li>Continuous medical education and annual competency reviews</li>
+            </ul>
+        </article>
+        <article class="trust-card">
+            <h3>Clinical Awards</h3>
+            <ul class="trust-list">
+                <li>Regional Patient Safety Excellence Award (2024)</li>
+                <li>Best Emergency Response Unit Recognition (2025)</li>
+                <li>Quality Improvement and Service Innovation Commendation</li>
+            </ul>
+        </article>
+        <article class="trust-card">
+            <h3>Google Reviews</h3>
+            <p class="rating-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+            <p>4.8 average rating from 2,300+ patient reviews.</p>
+            <p>Highly rated for communication, clean facilities, and rapid care.</p>
+        </article>
+        <article class="trust-card">
+            <h3>Partner Hospitals</h3>
+            <ul class="trust-list">
+                <li>Nairobi West Specialist Hospital Network</li>
+                <li>Kenya Cardiac Referral Consortium</li>
+                <li>East Africa Critical Care Transfer Alliance</li>
+            </ul>
+        </article>
+    </div>
+</section>
+
+<section class="content-shell split-panel">
+    <div>
+        <p class="section-label">Book Appointment</p>
+        <h3>Schedule your visit in minutes.</h3>
+        <p>
+            Use our dedicated booking page to select your department and preferred date.
+            Our team will confirm your slot and pre-visit instructions.
+        </p>
+        <div class="hero-actions">
+            <a class="button button-strong" href="{% url 'book_appointment' %}">Book Appointment Now</a>
+            <a class="button button-light button-light-dark" href="{% url 'contact' %}">Talk to Care Team</a>
+        </div>
+    </div>
+    <div class="quality-panel emergency-panel">
+        <p class="section-label">Emergency Contacts</p>
+        <h4>Need urgent care?</h4>
+        <ul>
+            <li><strong>24/7 Hotline:</strong> +254 700 123 456</li>
+            <li><strong>Ambulance Dispatch:</strong> +254 701 333 999</li>
+            <li><strong>Emergency Email:</strong> emergency@mugohospital.com</li>
+            <li><strong>Location:</strong> Karen, Nairobi, Kenya</li>
+        </ul>
+        <a class="button button-light" href="tel:+254700123456">Call Emergency Line</a>
+    </div>
+</section>
+
+<section class="content-shell">
+    <p class="section-label">Patient Testimonials</p>
+    <div class="testimonial-grid">
+        <article class="testimonial">
+            <p class="rating-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+            <blockquote>
+                "MUGO International Hospital saved my life. The doctors are amazing."
+            </blockquote>
+            <p>Sarah W., Emergency Care Patient</p>
+        </article>
+        <article class="testimonial">
+            <p class="rating-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+            <blockquote>
+                "Excellent pediatric support and a warm environment. We felt confident and informed throughout."
+            </blockquote>
+            <p>Grace N., Parent</p>
+        </article>
+        <article class="testimonial">
+            <p class="rating-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+            <blockquote>
+                "The cardiology team explained every result clearly and built a treatment plan I trust."
+            </blockquote>
+            <p>Michael K., Cardiology Patient</p>
+        </article>
+        <article class="testimonial">
+            <p class="rating-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+            <blockquote>
+                "From triage to discharge, the emergency team was fast, calm, and extremely professional."
+            </blockquote>
+            <p>Anne M., Emergency Patient</p>
+        </article>
+        <article class="testimonial">
+            <p class="rating-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+            <blockquote>
+                "Clean wards, respectful nurses, and doctors who genuinely listen to patients."
+            </blockquote>
+            <p>John P., Inpatient</p>
+        </article>
+        <article class="testimonial">
+            <p class="rating-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+            <blockquote>
+                "Booking was easy, waiting time was short, and the specialist was outstanding."
+            </blockquote>
+            <p>Linda O., Outpatient Clinic</p>
+        </article>
+        <article class="testimonial">
+            <p class="rating-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+            <blockquote>
+                "My child received excellent care, and every update was communicated clearly."
+            </blockquote>
+            <p>Daniel T., Parent</p>
+        </article>
+        <article class="testimonial">
+            <p class="rating-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+            <blockquote>
+                "Professional staff, modern equipment, and a very reassuring care experience."
+            </blockquote>
+            <p>Rose C., Surgical Patient</p>
+        </article>
+    </div>
+</section>
+
+<section class="content-shell">
+    <p class="section-label">Visit Us</p>
+    <h3>Karen, Nairobi</h3>
+    <iframe
+        class="map"
+        src="https://www.google.com/maps?q=Karen%2C%20Nairobi&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Mugo International Hospital location map">
+    </iframe>
+</section>
+
+<section class="content-shell partners">
+    <p class="section-label">Partner Hospitals and Networks</p>
+    <div class="partners-list">
+        <span>Nairobi West Specialist Hospital</span>
+        <span>Aga Khan Outreach Collaboration</span>
+        <span>Kenya Cardiac Referral Consortium</span>
+        <span>East Africa Critical Care Transfer Alliance</span>
+        <span>Regional Maternal Care Network</span>
+        <span>National Oncology Screening Partnership</span>
+    </div>
+</section>
+{% endblock %}

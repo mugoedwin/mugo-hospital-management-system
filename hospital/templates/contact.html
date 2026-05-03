@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Contact | Mugo International Hospital{% endblock %}
+
+{% block content %}
+<section class="content-shell page-intro">
+    <p class="section-label">Contact and Access</p>
+    <h2>Reach the right team quickly.</h2>
+    <p>
+        Use the channels below for emergency response, specialist appointments, referrals,
+        and patient support.
+    </p>
+</section>
+
+<section class="content-shell contact-grid">
+    <article class="feature-card">
+        <h3>Emergency</h3>
+        <p><strong>24/7 Hotline:</strong> +254 700 123 456</p>
+        <p><strong>Ambulance Dispatch:</strong> +254 701 333 999</p>
+        <p><strong>Email:</strong> emergency@mugohospital.com</p>
+    </article>
+
+    <article class="feature-card">
+        <h3>General Enquiries</h3>
+        <p><strong>Main Line:</strong> +254 712 345 678</p>
+        <p><strong>Email:</strong> care@mugohospital.com</p>
+        <p><strong>Address:</strong> Karen, Nairobi, Kenya</p>
+    </article>
+
+    <article class="feature-card">
+        <h3>Visiting and Support</h3>
+        <p><strong>General Wards:</strong> 8:00 AM - 8:00 PM</p>
+        <p><strong>ICU:</strong> Controlled access by clinical approval</p>
+        <p><strong>International Desk:</strong> +254 734 555 100</p>
+    </article>
+</section>
+
+<section class="content-shell split-panel">
+    <div>
+        <p class="section-label">Contact Form</p>
+        <h3>Send us a message</h3>
+        {% if messages %}
+            <div class="flash-messages">
+                {% for message in messages %}
+                    <p class="flash {{ message.tags }}">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form class="appointment-form" action="{% url 'contact' %}" method="post">
+            {% csrf_token %}
+            <label for="{{ contact_form.name.id_for_label }}">Full Name</label>
+            {{ contact_form.name }}
+            {% if contact_form.name.errors %}
+                <p class="field-error">{{ contact_form.name.errors|striptags }}</p>
+            {% endif %}
+
+            <label for="{{ contact_form.email.id_for_label }}">Email Address</label>
+            {{ contact_form.email }}
+            {% if contact_form.email.errors %}
+                <p class="field-error">{{ contact_form.email.errors|striptags }}</p>
+            {% endif %}
+
+            <label for="{{ contact_form.message.id_for_label }}">Message</label>
+            {{ contact_form.message }}
+            {% if contact_form.message.errors %}
+                <p class="field-error">{{ contact_form.message.errors|striptags }}</p>
+            {% endif %}
+
+            <button class="button button-strong" type="submit">Send Message</button>
+        </form>
+    </div>
+    <div class="quality-panel">
+        <p class="section-label">Need an Appointment?</p>
+        <h4>Book your consultation on the dedicated page.</h4>
+        <p>Use the appointment form to select your department and preferred visit date.</p>
+        <a class="button button-strong" href="{% url 'book_appointment' %}">Go to Book Appointment</a>
+        <h4>What happens after you contact us</h4>
+        <ul>
+            <li>Confirmation message after successful submission</li>
+            <li>Response by care team during working hours</li>
+            <li>Routing to the relevant hospital department</li>
+            <li>Follow-up with next steps where needed</li>
+        </ul>
+    </div>
+</section>
+
+<section class="content-shell">
+    <iframe
+        class="map"
+        src="https://www.google.com/maps?q=Karen%2C%20Nairobi&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Mugo International Hospital location map">
+    </iframe>
+</section>
+{% endblock %}
